@@ -1,6 +1,7 @@
 
 import { useState } from "react"
 import "./App.css"
+import Todoform from ".component/todo-form/todo-form.jxs"
 
 function App() {
   const [todos, setTodos] = useState([
@@ -8,23 +9,16 @@ function App() {
     { id: 2, text: "Написать код", completed: false }
   ])
 
-  const [input, setInput] = useState("")
-
-  // Добавить задачу
-  const addTodo = () => {
-    if (input.trim() === "") return
-
+  const addTodo = (text) => {
     const newTodo = {
       id: Date.now(),
-      text: input,
+      text,
       completed: false
     }
 
     setTodos([...todos, newTodo])
-    setInput("")
   }
 
-  // Выполнить задачу
   const toggleTodo = (id) => {
     setTodos(
       todos.map((todo) =>
@@ -35,7 +29,6 @@ function App() {
     )
   }
 
-  // Удалить задачу
   const deleteTodo = (id) => {
     setTodos(todos.filter((todo) => todo.id !== id))
   }
@@ -44,39 +37,11 @@ function App() {
 
   return (
     <div className="app">
-      <h1>Мой список дел</h1>
-
+      <h1>Список дел</h1>
       <p className="stats">
         Выполнено: {doneCount} из {todos.length}
       </p>
-
-      <div className="inputBox">
-        <input
-          type="text"
-          placeholder="Напиши задачу..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-        />
-
-        <button onClick={addTodo}>Добавить</button>
-      </div>
-
-      <div className="todoList">
-        {todos.map((todo) => (
-          <div className="todo" key={todo.id}>
-            <span
-              onClick={() => toggleTodo(todo.id)}
-              className={todo.completed ? "completed" : ""}
-            >
-              {todo.completed ? "✅" : "⬜"} {todo.text}
-            </span>
-
-            <button onClick={() => deleteTodo(todo.id)}>
-              Удалить
-            </button>
-          </div>
-        ))}
-      </div>
+      <Todoform></Todoform>
     </div>
   )
 }
